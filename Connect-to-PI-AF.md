@@ -3,7 +3,7 @@ Connecting to a PI AF database is simplest by using the context manager:
 ```python
 import PIconnect as PI
 
-with PI.PIAFdatabase() as database:
+with PI.PIAFDatabase() as database:
     for child in database.children:
         print(child)
 ```
@@ -13,8 +13,8 @@ Selecting an element in the PI AF hierarchy can be done either through the `chil
 ```python
 import PIconnect as PI
 
-with PI.PIAFdatabase() as database:
+with PI.PIAFDatabase() as database:
     element = database.children['root'].children['child1']
     # This is equal to the following:
-    element = database.descendant('root\\child1')
+    element = database.descendant(r'root\child1')
 ```
